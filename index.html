@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>uzRANDOM | PUBG MARKET</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0d12;color:white;font-family:Arial,sans-serif}
+header{background:#141720;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292d38}
+.logo{font-size:27px;font-weight:900;color:#ff3434}
+button{border:0;padding:12px 18px;border-radius:9px;background:#ed303b;color:white;font-weight:bold;cursor:pointer}
+nav{display:flex;gap:10px;flex-wrap:wrap;padding:15px 5%;background:#11141c}
+nav button{background:#222733}
+.container{padding:25px 5%;max-width:1200px;margin:auto}
+.hero{text-align:center;padding:45px 10px}
+.hero h1{font-size:38px;margin-bottom:12px}
+.hero p{color:#aab0bf}
+.balance{background:#171b26;border:1px solid #303746;padding:20px;border-radius:15px;margin:15px 0}
+.balance strong{font-size:30px;color:#36df9a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
+.card{background:#171b26;border:1px solid #303746;border-radius:14px;padding:15px}
+.card img{width:100%;height:145px;object-fit:cover;border-radius:10px}
+.card h3{margin:13px 0}
+.price{font-size:25px;color:#39dc9a;font-weight:bold;margin:12px 0}
+.modal{display:none;position:fixed;inset:0;background:#000c;align-items:center;justify-content:center;padding:20px}
+.modalbox{background:#1a1e29;border:1px solid #42495a;padding:25px;border-radius:15px;width:100%;max-width:400px}
+input{width:100%;padding:13px;margin:10px 0;background:#0c1018;border:1px solid #454c5c;color:white;border-radius:8px}
+.small{color:#9da5b6;font-size:13px;margin:10px 0}
+footer{text-align:center;padding:30px;color:#8c93a2}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🇺🇿 uzRANDOM</div>
+<button onclick="openModal('login')">KIRISH</button>
+</header>
+
+<nav>
+<button onclick="show('home')">BOSH SAHIFA</button>
+<button onclick="show('boxes')">RANDOM BOX</button>
+<button onclick="show('profile')">KABINET</button>
+<button onclick="openModal('deposit')">+ DEPOZIT</button>
+</nav>
+
+<main class="container">
+<section id="home">
+<div class="hero">
+<h1>🔥 uzRANDOM MARKET</h1>
+<p>PUBG MOBILE RANDOM ACCOUNT MARKET</p>
+</div>
+<div class="balance">
+<p>MENING BALANSIM</p>
+<strong id="balance">₺0.00</strong>
+<br><br>
+<button onclick="openModal('deposit')">BALANS TO‘LDIRISH</button>
+</div>
+<h2>🎁 RANDOM TANLANG</h2>
+<div class="grid" id="boxGrid"></div>
+</section>
+
+<section id="boxes" style="display:none">
+<h2>🎁 BARCHA RANDOMLAR</h2>
+<div class="grid" id="boxGrid2"></div>
+</section>
+
+<section id="profile" style="display:none">
+<h2>👤 SHAXSIY KABINET</h2>
+<div class="balance">
+<p>Balans</p>
+<strong id="profileBalance">₺0.00</strong>
+</div>
+<h3>🎮 MENING AKKAUNTLARIM</h3>
+<div id="wins" class="small">Hozircha akkauntlar yo‘q.</div>
+</section>
+</main>
+
+<div class="modal" id="login">
+<div class="modalbox">
+<h2>Kirish / Ro‘yxatdan o‘tish</h2>
+<input id="username" placeholder="Ismingiz">
+<input id="phone" placeholder="Telefon raqamingiz">
+<p class="small">Bu hozircha demo ko‘rinish. Haqiqiy hisob tizimi keyin serverga ulanadi.</p>
+<button onclick="login()">DAVOM ETISH</button>
+<button onclick="closeModal('login')">YOPISH</button>
+</div>
+</div>
+
+<div class="modal" id="deposit">
+<div class="modalbox">
+<h2>💳 DEPOZIT</h2>
+<p class="small">Uzcard orqali to‘lov qilish</p>
+<input id="depositAmount" type="number" placeholder="Summa (so‘m)">
+<input id="receipt" type="file" accept="image/*">
+<p class="small">To‘lov cheki admin tomonidan tekshiriladi. Hozircha demo.</p>
+<button onclick="sendDeposit()">CHEK YUBORISH</button>
+<button onclick="closeModal('deposit')">YOPISH</button>
+</div>
+</div>
+
+<footer>uzRANDOM © 2026 | PUBG ACCOUNT MARKET</footer>
+
+<script>
+const boxes=[
+{name:"BRONZE RANDOM",price:50,img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"},
+{name:"SILVER RANDOM",price:100,img:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"},
+{name:"GOLD RANDOM",price:250,img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"},
+{name:"VIP RANDOM",price:500,img:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"}
+];
+
+function drawBoxes(){
+["boxGrid","boxGrid2"].forEach(id=>{
+document.getElementById(id).innerHTML=boxes.map((b,i)=>`
+<div class="card">
+<img src="${b.img}">
+<h3>${b.name}</h3>
+<div class="price">₺${b.price}</div>
+<button onclick="randomInfo(${i})">RANDOM OCHISH</button>
+</div>`).join("");
+});
+}
+function show(id){
+["home","boxes","profile"].forEach(x=>document.getElementById(x).style.display="none");
+document.getElementById(id).style.display="block";
+}
+function openModal(id){document.getElementById(id).style.display="flex"}
+function closeModal(id){document.getElementById(id).style.display="none"}
+function login(){
+let n=document.getElementById("username").value;
+if(!n){alert("Ismingizni kiriting");return}
+alert("Demo profil: "+n);
+closeModal("login");
+}
+function sendDeposit(){
+let a=document.getElementById("depositAmount").value;
+let r=document.getElementById("receipt").files[0];
+if(!a||a<=0||!r){alert("Summa va chekni kiriting");return}
+alert("Depozit so‘rovi demo rejimida. Haqiqiy admin tizimi hali ulanmagan.");
+closeModal("deposit");
+}
+function randomInfo(i){
+alert(boxes[i].name+" — ₺"+boxes[i].price+"\nHaqiqiy random tizimi server va admin panel bilan keyin ulanadi.");
+}
+drawBoxes();
+</script>
+</body>
+</html>
