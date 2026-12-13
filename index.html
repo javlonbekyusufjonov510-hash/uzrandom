@@ -6,7 +6,7 @@
 <meta name="google-site-verification" content="EGsviezyIiunIZ3pnsVsO48DKETDPnKLSsblaUV5x4w" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>uzRANDOM.com | PREMIUM PUBG MARKET</title>
+<title>uzRANDOM | PREMIUM PUBG MARKET</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -59,6 +59,66 @@ background:#19160e;color:#ffe08a;border:1px solid #57451d;
 font-size:12px;letter-spacing:.5px;padding:12px 16px
 }
 nav button:hover{background:#332711;border-color:var(--gold)}
+nav{
+  max-width:1250px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+  align-items:stretch;
+}
+nav button,nav a{width:100%;text-align:center;text-decoration:none}
+nav a{
+  display:flex;align-items:center;justify-content:center;
+  margin:3px;padding:12px 16px;border-radius:10px;
+  background:linear-gradient(135deg,#10243a,#071321);
+  border:1px solid #168de0;color:#d9efff;font-size:12px;
+  font-weight:900;letter-spacing:.5px;transition:.25s
+}
+nav a:hover{transform:translateY(-3px);box-shadow:0 0 22px #168de055}
+.hero{
+  min-height:510px;display:flex;align-items:center;text-align:left;
+  padding:65px 6%;isolation:isolate;
+  background:
+    radial-gradient(ellipse at 78% 45%,#d39a2d55,transparent 42%),
+    linear-gradient(100deg,#080807 0%,#100d08 55%,#1d1408 100%);
+}
+.hero:before{inset:12px}
+.hero:after{content:"";right:0;top:0;width:58%;height:100%;font-size:0;
+  background:linear-gradient(90deg,#090806 0%,transparent 38%,#09080622 100%);
+  z-index:-1}
+.hero-copy{position:relative;z-index:2;max-width:650px}
+.hero-character{
+  position:absolute;z-index:1;right:2%;bottom:-2%;height:112%;
+  max-width:54%;width:auto;object-fit:contain;
+  filter:drop-shadow(0 0 28px #d99a0066);pointer-events:none
+}
+.hero h1{font-size:clamp(48px,8vw,88px)}
+.hero h2{line-height:1.35}
+.hero .hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.hero .hero-actions button{margin:0}
+.hero .telegram-cta{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-top:0;padding:17px 24px;border-radius:10px;
+  color:#eaf6ff;text-decoration:none;font-weight:900;
+  border:1px solid #168de0;background:linear-gradient(135deg,#147fc2,#07518b);
+  box-shadow:0 5px 20px #087ac044
+}
+.support-panel{
+  margin:24px 0;padding:22px;border:1px solid #168de0;border-radius:16px;
+  background:linear-gradient(120deg,#071a2b,#10100e);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap
+}
+.support-panel h3{color:#d9efff}
+.support-panel a{color:#fff;text-decoration:none;font-weight:900;
+  background:#087ac0;padding:13px 18px;border-radius:10px}
+@media(max-width:700px){
+  nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{min-height:590px;padding:38px 20px 300px;text-align:center;align-items:flex-start}
+  .hero-copy{margin:auto}
+  .hero-character{height:62%;max-width:90%;right:5%;bottom:-2%}
+  .hero:after{width:100%;background:linear-gradient(180deg,#090806 0%,transparent 45%,#09080655 100%)}
+  .hero .hero-actions{justify-content:center}
+}
+@media(max-width:380px){nav{grid-template-columns:1fr 1fr}.hero{padding-bottom:260px}}
+
 .container{max-width:1250px;margin:auto;padding:30px 5%}
 .hero{
 text-align:center;padding:95px 18px 82px;position:relative;
@@ -262,12 +322,13 @@ nav button{font-size:10px;padding:10px 8px}
 </header>
 
 <nav>
-<button onclick="show('home')">BOSH SAHIFA</button>
-<button onclick="show('boxes')">RANDOM BOX</button>
-<button onclick="show('profile')">KABINET</button>
+<button onclick="show('home')">🏠 BOSH SAHIFA</button>
+<button onclick="show('boxes')">🎁 RANDOM BOX</button>
+<button onclick="show('profile')">👤 KABINET</button>
 <button onclick="show('dailyBonus')">🎁 DAILY BONUS</button>
-<button onclick="openDeposit()">+ DEPOZIT</button>
-<button id="adminNav" onclick="show('adminSection')" style="display:none">ADMIN PANEL</button>
+<button onclick="openDeposit()">💳 DEPOZIT</button>
+<a href="https://t.me/uzRANDOM" target="_blank" rel="noopener">✈ SUPPORT</a>
+<button id="adminNav" onclick="show('adminSection')" style="display:none">⚙ ADMIN PANEL</button>
 </nav>
 
 <main class="container">
@@ -275,12 +336,25 @@ nav button{font-size:10px;padding:10px 8px}
 
 <section id="home">
 <div class="hero">
-<div class="eyebrow">WELCOME TO THE NEXT LEVEL</div>
+<img class="hero-character" src="pubg-character.png" alt="uzRANDOM PUBG personaji">
+<div class="hero-copy">
+<div class="eyebrow">✦ PREMIUM PUBG MARKET ✦</div>
 <h1>uzRANDOM</h1>
-<h2>THE ULTIMATE PUBG MOBILE MARKET</h2>
-<div class="hero-line"></div>
-<p>PREMIUM ACCOUNTS · EXCLUSIVE DROPS · NEXT LEVEL</p>
-<button onclick="show('boxes')">✦ RANDOM QUTILARNI KO‘RISH</button>
+<h2>OMADINGIZNI SINAB KO‘RING!</h2>
+<div class="hero-line" style="margin-left:0"></div>
+<p>PREMIUM AKKAUNTLAR · RANDOM BOX · KATTA IMKONIYATLAR</p>
+<div class="hero-actions">
+<button onclick="show('boxes')">✦ RANDOM BOX OCHISH</button>
+<a class="telegram-cta" href="https://t.me/uzRANDOM" target="_blank" rel="noopener">✈ SUPPORT TELEGRAM</a>
+</div>
+</div>
+</div>
+<div class="support-panel">
+<div>
+<h3>✈ UZRANDOM SUPPORT</h3>
+<p class="small">Yangiliklar, e’lonlar va yordam uchun Telegram kanalimizga o‘ting.</p>
+</div>
+<a href="https://t.me/uzRANDOM" target="_blank" rel="noopener">TELEGRAM KANALGA O‘TISH ↗</a>
 </div>
 
 <div class="balance">
