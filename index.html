@@ -25,16 +25,21 @@ nav button{background:#222936}
 .hero p,.muted{color:#a4aaba}
 .balance{background:linear-gradient(130deg,#191e2b,#11151e);border:1px solid #30394b;border-radius:16px;padding:22px;margin:18px 0}
 .balance strong{font-size:30px;color:#39df9b}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;margin:20px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:17px;margin:20px 0}
 .card,.panel{background:#151a24;border:1px solid #303746;border-radius:15px;padding:17px}
-.card img{width:100%;height:150px;object-fit:cover;border-radius:10px}
-.card h3{margin:13px 0}
+.box-card{position:relative;overflow:hidden;padding:0;min-height:290px;background:#111}
+.box-image{width:100%;height:205px;object-fit:cover;display:block;transition:transform .4s}
+.box-card:hover .box-image{transform:scale(1.06)}
+.box-shade{position:absolute;inset:0;background:linear-gradient(0deg,#090b10 4%,transparent 75%);pointer-events:none}
+.box-content{position:relative;padding:14px;margin-top:-55px}
+.box-content h3{font-size:21px;text-shadow:0 2px 8px #000}
 .price{font-size:25px;color:#39df9b;font-weight:bold;margin:12px 0}
+.box-content button{width:100%;margin:0}
 section{margin-bottom:25px}
 input,textarea,select{width:100%;padding:13px;margin:8px 0;background:#0c1018;border:1px solid #454c5c;color:white;border-radius:8px}
 select option{background:#151a24}
 .small{font-size:13px;color:#aab1c0;line-height:1.6;margin:9px 0}
-.modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:15px;overflow:auto;z-index:20}
+.modal{display:none;position:fixed;inset:0;background:#000e;align-items:center;justify-content:center;padding:15px;overflow:auto;z-index:20}
 .modalbox{background:#191e29;border:1px solid #42495a;padding:23px;border-radius:15px;width:100%;max-width:440px;margin:auto}
 .card-info{background:#101722;border:1px solid #3c4658;border-radius:12px;padding:15px;margin:15px 0}
 .owner{font-weight:bold;margin:8px 0 15px}
@@ -46,10 +51,17 @@ select option{background:#151a24}
 .admin-title{color:#ff555e;margin-bottom:15px}
 .receipt-img{display:block;width:100%;max-width:380px;border-radius:10px;margin:12px 0;border:1px solid #42495a}
 .status{font-weight:bold;margin:8px 0}
-.account-thumb{width:100%;max-width:220px;height:120px;object-fit:cover;border-radius:9px;margin:8px 0}
 footer{text-align:center;padding:30px;color:#858d9e}
 hr{border:0;border-top:1px solid #303746;margin:17px 0}
-.hidden{display:none}
+.spin-stage{height:250px;border-radius:14px;overflow:hidden;position:relative;margin:18px 0;background:#080b12;border:2px solid #ad2632}
+.spin-stage img{width:100%;height:100%;object-fit:cover;filter:brightness(.65)}
+.spin-stage:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080b1288,transparent,#080b1288)}
+.spin-title{position:absolute;z-index:2;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:27px;font-weight:900;text-shadow:0 3px 12px #000;padding:15px}
+.spin-ring{position:absolute;z-index:3;inset:12px;border:2px solid #ff3b49;border-radius:10px;animation:pulse .8s infinite alternate}
+@keyframes pulse{from{opacity:.25;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+.spin-stage.spinning img{animation:zoomspin .7s infinite alternate}
+@keyframes zoomspin{from{transform:scale(1)}to{transform:scale(1.12)}}
+.result-note{background:#101722;border:1px solid #42495a;border-radius:10px;padding:15px;line-height:1.7}
 @media(max-width:550px){
 header{padding:14px 4%}
 .container{padding:20px 4%}
@@ -85,21 +97,18 @@ nav button{font-size:11px;padding:10px}
 <p>PUBG MOBILE ACCOUNT MARKET</p>
 <p class="small">PREMIUM ACCOUNT PLATFORM</p>
 </div>
-
 <div class="balance">
 <p>MENING BALANSIM</p>
-<strong id="balance">₺0.00</strong>
-<br><br>
+<strong id="balance">₺0.00</strong><br><br>
 <button onclick="openDeposit()">BALANS TO‘LDIRISH</button>
 </div>
-
 <h2>🎁 RANDOM TANLANG</h2>
 <div class="grid" id="boxGrid"></div>
 </section>
 
 <section id="boxes" style="display:none">
 <h2>🎁 BARCHA RANDOMLAR</h2>
-<p class="small">Random ochish hozircha demo rejimida.</p>
+<p class="small">Qutilar ochilishi hozircha namoyish rejimida.</p>
 <div class="grid" id="boxGrid2"></div>
 </section>
 
@@ -108,8 +117,7 @@ nav button{font-size:11px;padding:10px}
 <div class="balance">
 <p>EMAIL</p>
 <strong id="profileEmail" style="font-size:17px">Kirish amalga oshirilmagan</strong>
-<br><br>
-<p>Balans</p>
+<br><br><p>Balans</p>
 <strong id="profileBalance">₺0.00</strong>
 </div>
 <h3>💳 DEPOZITLARIM</h3>
@@ -124,20 +132,13 @@ nav button{font-size:11px;padding:10px}
 <div class="panel">
 <h3>🎮 PUBG AKKAUNT QO‘SHISH</h3>
 <p class="small">Akkauntni qaysi random qutiga qo‘shmoqchi bo‘lsangiz, o‘sha qutini tanlang.</p>
-
-<select id="accountBox">
-<option value="">Random qutini tanlang</option>
-</select>
-
+<select id="accountBox"><option value="">Random qutini tanlang</option></select>
 <input id="accountName" placeholder="Akkaunt nomi">
-<input id="accountImage" placeholder="Rasm URL manzili (https://...)">
 <input id="accountLogin" placeholder="Akkaunt login">
 <input id="accountPassword" type="password" placeholder="Akkaunt parol">
-
 <button class="green" id="addAccountButton" onclick="addAccount()">+ AKKAUNTNI SAQLASH</button>
 <button class="secondary" onclick="clearAccountForm()">TOZALASH</button>
-
-<p class="small">Eslatma: login va parol faqat admin boshqaruvida saqlanadi. Rasm kompyuterdan emas, havola orqali qo‘yiladi.</p>
+<p class="small">Quti rasmi avtomatik qo‘yiladi. Login va parol admin boshqaruvida saqlanadi.</p>
 </div>
 
 <div class="panel" style="margin-top:17px">
@@ -163,9 +164,7 @@ nav button{font-size:11px;padding:10px}
 <div class="modal" id="login">
 <div class="modalbox">
 <h2 id="authTitle">Kirish</h2>
-<div id="registerName" style="display:none">
-<input id="username" placeholder="Ismingiz">
-</div>
+<div id="registerName" style="display:none"><input id="username" placeholder="Ismingiz"></div>
 <input id="email" type="email" placeholder="Email manzilingiz">
 <input id="password" type="password" placeholder="Parol">
 <button id="authSubmit" onclick="authenticate()">KIRISH</button>
@@ -190,9 +189,22 @@ nav button{font-size:11px;padding:10px}
 <p class="small">Kartaga pul o‘tkazing. Keyin summa va chekni yuboring.</p>
 <input id="depositAmount" type="number" min="1000" placeholder="Summa (so‘m)">
 <input id="receipt" type="file" accept="image/*">
-<p class="small">Chek admin tomonidan tekshiriladi. Tasdiqlanmaguncha balansga pul qo‘shilmaydi.</p>
+<p class="small">Chek admin tomonidan tekshiriladi.</p>
 <button id="depositButton" onclick="sendDeposit()">CHEK YUBORISH</button>
 <button class="dark" onclick="closeModal('deposit')">YOPISH</button>
+</div>
+</div>
+
+<div class="modal" id="spinModal">
+<div class="modalbox">
+<h2 id="spinBoxName">🎁 RANDOM BOX</h2>
+<div class="spin-stage" id="spinStage">
+<img id="spinImage" src="" alt="PUBG personaj">
+<div class="spin-title" id="spinTitle">RANDOM OCHILMOQDA...</div>
+<div class="spin-ring"></div>
+</div>
+<div class="result-note" id="spinNote">Bu animatsiya hozircha demo namoyishidir. Haqiqiy xarid va akkaunt berish tizimi ulanmagan.</div>
+<button class="dark" style="width:100%" onclick="closeModal('spinModal')">YOPISH</button>
 </div>
 </div>
 
@@ -203,105 +215,71 @@ const SUPABASE_URL="https://jihjpjhpvnxjnknfxsqf.supabase.co";
 const SUPABASE_KEY="sb_publishable_7pxTnbIsD6Nsh-b6wiwYfA_yvoYBPK4";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser=null;
-let isRegister=false;
-let isAdmin=false;
-let boxes=[];
+let currentUser=null,isRegister=false,isAdmin=false,boxes=[];
+let spinTimer=null;
+
+const BOX_ART={
+BRONZE:"https://images.openai.com/static-rsc-4/l4JEPuEjAzXvmZ4ixr5LP27wP4pIPYyTohvdDNeVaC1AuonnlhbLdLUjaeOaq7d2W3FVECCb-CDj6WSXTlVsOd-Uy-6Zef8taaV6WRbZsJDG7yaBjWlKQkNb4V8Q8tYFrctzOYr8Sr1GcctW-GOY7FZXX1t4L0ur003_ji5sMA?purpose=inline",
+SILVER:"https://images.openai.com/static-rsc-4/vgGjiNMTDxF98W4KmTwC7Vw8b8Moa1O8P7Tcvhztbclb8rHvQATbqQG9EpDjycOjNecofUrCvoJ0Z1pfhyMpRFnwh1mQNujcjihyQs9HWVYaIex59I6Aphvz04tuXacoQsVERi2b71iNERTqYcWWftJNBpFlqeHYWNFbuy1ogCI?purpose=inline",
+GOLD:"https://images.openai.com/static-rsc-4/FDL2ZCDssuhVTkm71omgWhj149m71lCXi6b74gByU8Gijl7ZwyeI9H7VUDAF8V4F6IvxM70lOWu-SxHZ1iPQ2SghEPKKuEHSdVHD46tW6igyjg-S3TzJLAf1AAvdu4TPW7GCCWeyHf_EN6ij-EHDEEDiUda_VYwBBNgTFUIrWc?purpose=inline",
+VIP:"https://images.openai.com/static-rsc-4/RZCe1-sLYsPGz0n__OicCKStaQ-EybbbNWdShHhj21qzK9LbOQWIUYPpE4Ujq3rzJ8czL-llNmiLR_9xkmqAxHfzQ4dAyI9iM9Vp_eZwKFhbP4XnHIWJoVoPHA12b87JpM1GQDIGXaK8gZ4TnxooYwdVsU65VC4bkOxMpMnbtAY?purpose=inline"
+};
+
+function artForBox(box){
+const name=String(box.name||"").toUpperCase();
+if(name.includes("BRONZE"))return BOX_ART.BRONZE;
+if(name.includes("SILVER"))return BOX_ART.SILVER;
+if(name.includes("GOLD"))return BOX_ART.GOLD;
+if(name.includes("VIP"))return BOX_ART.VIP;
+return box.image_url||BOX_ART.BRONZE;
+}
 
 function escapeHTML(value){
-return String(value??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]));
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 }
-
 function message(text){
 const el=document.getElementById("message");
-el.textContent=text;
-el.style.display="block";
+el.textContent=text;el.style.display="block";
 window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function hideMessage(){
-document.getElementById("message").style.display="none";
-}
+function hideMessage(){document.getElementById("message").style.display="none";}
 
 async function loadBoxes(){
-const {data,error}=await db.from("boxes")
-.select("id,name,price_try,image_url,active")
-.eq("active",true)
-.order("id");
-
-if(error){
-message("Random qutilarni yuklashda xato: "+error.message);
-return;
-}
-
+const {data,error}=await db.from("boxes").select("id,name,price_try,image_url,active").eq("active",true).order("id");
+if(error){message("Random qutilarni yuklashda xato: "+error.message);return;}
 boxes=data||[];
-
-if(!boxes.length){
-document.getElementById("boxGrid").innerHTML="<p>Hozircha random qutilar yo‘q.</p>";
-document.getElementById("boxGrid2").innerHTML="<p>Hozircha random qutilar yo‘q.</p>";
-return;
+drawBoxes();fillAccountBoxes();
 }
-
-drawBoxes();
-fillAccountBoxes();
-}
-
 function drawBoxes(){
 ["boxGrid","boxGrid2"].forEach(id=>{
-document.getElementById(id).innerHTML=boxes.map(b=>{
-const image=b.image_url||"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600";
-return `
-<div class="card">
-<img src="${escapeHTML(image)}" alt="PUBG random" onerror="this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600'">
+document.getElementById(id).innerHTML=boxes.length?boxes.map(b=>`
+<div class="card box-card">
+<img class="box-image" src="${escapeHTML(artForBox(b))}" alt="PUBG ${escapeHTML(b.name)}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700'">
+<div class="box-shade"></div>
+<div class="box-content">
 <h3>${escapeHTML(b.name)}</h3>
 <div class="price">₺${Number(b.price_try).toFixed(2)}</div>
-<button onclick="randomInfo()">RANDOM OCHISH</button>
-</div>`;
-}).join("");
+<button onclick="randomInfo(${Number(b.id)})">RANDOM OCHISH</button>
+</div>
+</div>`).join(""):"<p>Hozircha random qutilar yo‘q.</p>";
 });
 }
-
 function fillAccountBoxes(){
 const select=document.getElementById("accountBox");
 select.innerHTML='<option value="">Random qutini tanlang</option>';
 boxes.forEach(b=>{
-const option=document.createElement("option");
-option.value=b.id;
-option.textContent=b.name;
-select.appendChild(option);
+const o=document.createElement("option");o.value=b.id;o.textContent=b.name;select.appendChild(o);
 });
 }
-
 function show(id){
-["home","boxes","profile","adminSection"].forEach(x=>{
-document.getElementById(x).style.display="none";
-});
-
-if(id==="adminSection"&&!isAdmin){
-message("Admin panelga ruxsat yo‘q.");
-return;
-}
-
+["home","boxes","profile","adminSection"].forEach(x=>document.getElementById(x).style.display="none");
+if(id==="adminSection"&&!isAdmin){message("Admin panelga ruxsat yo‘q.");return;}
 document.getElementById(id).style.display="block";
-
 if(id==="profile")loadProfile();
-
-if(id==="adminSection"){
-loadAdminDeposits();
-loadAdminAccounts();
-loadBoxes();
+if(id==="adminSection"){loadAdminDeposits();loadAdminAccounts();loadBoxes();}
 }
-}
-
-function openModal(id){
-document.getElementById(id).style.display="flex";
-}
-
-function closeModal(id){
-document.getElementById(id).style.display="none";
-}
+function openModal(id){document.getElementById(id).style.display="flex";}
+function closeModal(id){document.getElementById(id).style.display="none";}
 
 function toggleRegister(){
 isRegister=!isRegister;
@@ -309,507 +287,220 @@ document.getElementById("registerName").style.display=isRegister?"block":"none";
 document.getElementById("authTitle").textContent=isRegister?"Ro‘yxatdan o‘tish":"Kirish";
 document.getElementById("authSubmit").textContent=isRegister?"RO‘YXATDAN O‘TISH":"KIRISH";
 }
-
 async function authenticate(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-const username=document.getElementById("username").value.trim();
-
-if(!email||!password){
-message("Email va parolni kiriting.");
-return;
-}
-
-if(password.length<6){
-message("Parol kamida 6 ta belgidan iborat bo‘lsin.");
-return;
-}
-
-if(isRegister&&!username){
-message("Ismingizni kiriting.");
-return;
-}
-
-const btn=document.getElementById("authSubmit");
-btn.disabled=true;
-
+const email=document.getElementById("email").value.trim(),password=document.getElementById("password").value,username=document.getElementById("username").value.trim();
+if(!email||!password){message("Email va parolni kiriting.");return;}
+if(password.length<6){message("Parol kamida 6 ta belgidan iborat bo‘lsin.");return;}
+if(isRegister&&!username){message("Ismingizni kiriting.");return;}
+const btn=document.getElementById("authSubmit");btn.disabled=true;
 try{
 if(isRegister){
-const {data,error}=await db.auth.signUp({
-email,password,options:{data:{username}}
-});
+const {data,error}=await db.auth.signUp({email,password,options:{data:{username}}});
 if(error)throw error;
-
-if(data.session){
-message("Ro‘yxatdan o‘tildi!");
-closeModal("login");
-await refreshUser();
-}else{
-message("Ro‘yxatdan o‘tildi. Email tasdiqlash sozlamasini tekshiring.");
-}
+if(data.session){message("Ro‘yxatdan o‘tildi!");closeModal("login");await refreshUser();}
+else message("Ro‘yxatdan o‘tildi. Email tasdiqlash sozlamasini tekshiring.");
 }else{
 const {error}=await db.auth.signInWithPassword({email,password});
 if(error)throw error;
-message("Muvaffaqiyatli kirdingiz!");
-closeModal("login");
-await refreshUser();
+message("Muvaffaqiyatli kirdingiz!");closeModal("login");await refreshUser();
 }
-}catch(e){
-message("Xatolik: "+e.message);
-}finally{
-btn.disabled=false;
+}catch(e){message("Xatolik: "+e.message);}
+finally{btn.disabled=false;}
 }
-}
-
 async function resetPassword(){
 const email=document.getElementById("email").value.trim();
-
-if(!email){
-message("Avval email manzilingizni kiriting.");
-return;
-}
-
+if(!email){message("Avval email manzilingizni kiriting.");return;}
 try{
-const {error}=await db.auth.resetPasswordForEmail(email,{
-redirectTo:location.origin+location.pathname
-});
-if(error)throw error;
-message("Parolni tiklash havolasi emailingizga yuborildi.");
-}catch(e){
-message("Xatolik: "+e.message);
+const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+if(error)throw error;message("Parolni tiklash havolasi emailingizga yuborildi.");
+}catch(e){message("Xatolik: "+e.message);}
 }
-}
-
 async function logout(){
-await db.auth.signOut();
-currentUser=null;
-isAdmin=false;
-updateHeader();
-message("Hisobdan chiqdingiz.");
-show("home");
+await db.auth.signOut();currentUser=null;isAdmin=false;updateHeader();message("Hisobdan chiqdingiz.");show("home");
 }
-
 function updateHeader(){
 document.getElementById("authButton").style.display=currentUser?"none":"inline-block";
 document.getElementById("logoutButton").style.display=currentUser?"inline-block":"none";
 document.getElementById("adminNav").style.display=isAdmin?"inline-block":"none";
 }
-
 async function refreshUser(){
-const {data}=await db.auth.getSession();
-currentUser=data.session?.user||null;
-isAdmin=false;
-
+const {data}=await db.auth.getSession();currentUser=data.session?.user||null;isAdmin=false;
 if(currentUser){
-const {data:adminData,error}=await db.from("admin_users")
-.select("user_id")
-.eq("user_id",currentUser.id)
-.maybeSingle();
-
+const {data:adminData,error}=await db.from("admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();
 if(!error&&adminData)isAdmin=true;
 await loadProfile();
 }
-
 updateHeader();
 }
-
 async function loadProfile(){
 if(!currentUser)return;
-
 document.getElementById("profileEmail").textContent=currentUser.email||"";
-
-const {data,error}=await db.from("profiles")
-.select("balance_try,username")
-.eq("id",currentUser.id)
-.maybeSingle();
-
-if(error){
-message("Profilni yuklashda xato: "+error.message);
-return;
-}
-
+const {data,error}=await db.from("profiles").select("balance_try,username").eq("id",currentUser.id).maybeSingle();
+if(error){message("Profilni yuklashda xato: "+error.message);return;}
 const balance=Number(data?.balance_try||0).toFixed(2);
 document.getElementById("balance").textContent="₺"+balance;
 document.getElementById("profileBalance").textContent="₺"+balance;
-
-const {data:deposits,error:depositError}=await db.from("deposits")
-.select("amount_uzs,status,created_at,amount_try")
-.eq("user_id",currentUser.id)
-.order("created_at",{ascending:false});
-
-if(depositError){
-document.getElementById("myDeposits").textContent="Depozitlarni yuklab bo‘lmadi: "+depositError.message;
-}else if(!deposits||deposits.length===0){
-document.getElementById("myDeposits").textContent="Hozircha depozitlar yo‘q.";
-}else{
-document.getElementById("myDeposits").innerHTML=deposits.map(d=>`
-<div class="account">
-Summa: ${Number(d.amount_uzs).toLocaleString("uz-UZ")} so‘m<br>
+const {data:deposits,error:depositError}=await db.from("deposits").select("amount_uzs,status,created_at,amount_try").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+if(depositError)document.getElementById("myDeposits").textContent="Depozitlarni yuklab bo‘lmadi: "+depositError.message;
+else if(!deposits?.length)document.getElementById("myDeposits").textContent="Hozircha depozitlar yo‘q.";
+else document.getElementById("myDeposits").innerHTML=deposits.map(d=>`
+<div class="account">Summa: ${Number(d.amount_uzs).toLocaleString("uz-UZ")} so‘m<br>
 TRY: ${d.amount_try==null?"—":"₺"+Number(d.amount_try).toFixed(2)}<br>
-Holati: ${d.status==="pending"?"⏳ Tekshirilmoqda":d.status==="approved"?"✅ Tasdiqlangan":"❌ Rad etilgan"}
-</div>`).join("");
+Holati: ${d.status==="pending"?"⏳ Tekshirilmoqda":d.status==="approved"?"✅ Tasdiqlangan":"❌ Rad etilgan"}</div>`).join("");
 }
-}
-
 function openDeposit(){
-if(!currentUser){
-message("Depozit uchun avval tizimga kiring.");
-openModal("login");
-return;
-}
+if(!currentUser){message("Depozit uchun avval tizimga kiring.");openModal("login");return;}
 openModal("deposit");
 }
-
 async function sendDeposit(){
-if(!currentUser){
-message("Avval tizimga kiring.");
-return;
-}
-
-const amount=Number(document.getElementById("depositAmount").value);
-const file=document.getElementById("receipt").files[0];
-
-if(!amount||amount<1000||!file){
-message("Kamida 1000 so‘m va chek rasmini kiriting.");
-return;
-}
-
-if(!file.type.startsWith("image/")){
-message("Faqat rasm formatidagi chek yuboring.");
-return;
-}
-
-if(file.size>5*1024*1024){
-message("Chek 5 MB dan kichik bo‘lishi kerak.");
-return;
-}
-
-const btn=document.getElementById("depositButton");
-btn.disabled=true;
-let path=null;
-
+if(!currentUser){message("Avval tizimga kiring.");return;}
+const amount=Number(document.getElementById("depositAmount").value),file=document.getElementById("receipt").files[0];
+if(!amount||amount<1000||!file){message("Kamida 1000 so‘m va chek rasmini kiriting.");return;}
+if(!file.type.startsWith("image/")){message("Faqat rasm formatidagi chek yuboring.");return;}
+if(file.size>5*1024*1024){message("Chek 5 MB dan kichik bo‘lishi kerak.");return;}
+const btn=document.getElementById("depositButton");btn.disabled=true;let path=null;
 try{
-const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-path=currentUser.id+"/"+Date.now()+"_"+safeName;
-
-const {error:uploadError}=await db.storage.from("deposit-receipts")
-.upload(path,file,{upsert:false,contentType:file.type});
-
+const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");path=currentUser.id+"/"+Date.now()+"_"+safeName;
+const {error:uploadError}=await db.storage.from("deposit-receipts").upload(path,file,{upsert:false,contentType:file.type});
 if(uploadError)throw uploadError;
-
-const {error:insertError}=await db.from("deposits").insert({
-user_id:currentUser.id,
-amount_uzs:amount,
-receipt_path:path,
-status:"pending"
-});
-
-if(insertError){
-await db.storage.from("deposit-receipts").remove([path]);
-throw insertError;
-}
-
+const {error:insertError}=await db.from("deposits").insert({user_id:currentUser.id,amount_uzs:amount,receipt_path:path,status:"pending"});
+if(insertError){await db.storage.from("deposit-receipts").remove([path]);throw insertError;}
 message("Chek yuborildi! Admin tekshiruvini kuting.");
-document.getElementById("depositAmount").value="";
-document.getElementById("receipt").value="";
-closeModal("deposit");
-await loadProfile();
-
-}catch(e){
-message("Depozit yuborishda xato: "+e.message);
-}finally{
-btn.disabled=false;
-}
+document.getElementById("depositAmount").value="";document.getElementById("receipt").value="";
+closeModal("deposit");await loadProfile();
+}catch(e){message("Depozit yuborishda xato: "+e.message);}
+finally{btn.disabled=false;}
 }
 
-/* ADMIN: AKKAUNT QO‘SHISH */
-
+/* ADMIN AKKAUNTLARI */
 function clearAccountForm(){
-document.getElementById("accountBox").value="";
-document.getElementById("accountName").value="";
-document.getElementById("accountImage").value="";
-document.getElementById("accountLogin").value="";
-document.getElementById("accountPassword").value="";
+["accountBox","accountName","accountLogin","accountPassword"].forEach(id=>document.getElementById(id).value="");
 }
-
 async function addAccount(){
-if(!currentUser||!isAdmin){
-message("Bu amal faqat admin uchun.");
-return;
-}
-
+if(!currentUser||!isAdmin){message("Bu amal faqat admin uchun.");return;}
 const boxId=document.getElementById("accountBox").value;
 const title=document.getElementById("accountName").value.trim();
-const image=document.getElementById("accountImage").value.trim();
 const login=document.getElementById("accountLogin").value.trim();
 const password=document.getElementById("accountPassword").value;
-
-if(!boxId||!title||!image||!login||!password){
-message("Barcha maydonlarni to‘ldiring.");
-return;
-}
-
+if(!boxId||!title||!login||!password){message("Barcha maydonlarni to‘ldiring.");return;}
+const btn=document.getElementById("addAccountButton");btn.disabled=true;
 try{
-const parsedURL=new URL(image);
-if(!["http:","https:"].includes(parsedURL.protocol)){
-message("Rasm havolasi http yoki https bilan boshlanishi kerak.");
-return;
-}
-}catch(e){
-message("Rasm URL manzili noto‘g‘ri.");
-return;
-}
-
-const btn=document.getElementById("addAccountButton");
-btn.disabled=true;
-
-try{
-const {error}=await db.from("pubg_accounts").insert({
-box_id:Number(boxId),
-title:title,
-image_url:image,
-login:login,
-password:password,
-sold:false
-});
-
+const {error}=await db.from("pubg_accounts").insert({box_id:Number(boxId),title,login,password,sold:false});
 if(error)throw error;
-
-message("Akkaunt muvaffaqiyatli qo‘shildi!");
-clearAccountForm();
-await loadAdminAccounts();
-
-}catch(e){
-message("Akkaunt qo‘shishda xato: "+e.message);
-}finally{
-btn.disabled=false;
+message("Akkaunt muvaffaqiyatli qo‘shildi!");clearAccountForm();await loadAdminAccounts();
+}catch(e){message("Akkaunt qo‘shishda xato: "+e.message);}
+finally{btn.disabled=false;}
 }
-}
-
 async function loadAdminAccounts(){
 const box=document.getElementById("adminAccounts");
-
-if(!currentUser||!isAdmin){
-box.textContent="Admin ruxsati yo‘q.";
-return;
-}
-
+if(!currentUser||!isAdmin){box.textContent="Admin ruxsati yo‘q.";return;}
 box.textContent="Akkauntlar yuklanmoqda...";
-
-const {data,error}=await db.from("pubg_accounts")
-.select("id,title,box_id,image_url,sold,created_at")
-.order("created_at",{ascending:false});
-
-if(error){
-box.textContent="Xatolik: "+error.message;
-return;
-}
-
-if(!data||data.length===0){
-box.textContent="Hozircha akkaunt qo‘shilmagan.";
-return;
-}
-
+const {data,error}=await db.from("pubg_accounts").select("id,title,box_id,sold,created_at").order("created_at",{ascending:false});
+if(error){box.textContent="Xatolik: "+error.message;return;}
+if(!data?.length){box.textContent="Hozircha akkaunt qo‘shilmagan.";return;}
 box.innerHTML="";
-
 data.forEach(a=>{
 const boxInfo=boxes.find(b=>Number(b.id)===Number(a.box_id));
-const item=document.createElement("div");
-item.className="account";
-
-item.innerHTML=`
-<b>${escapeHTML(a.title||"Nomsiz akkaunt")}</b>
+const item=document.createElement("div");item.className="account";
+item.innerHTML=`<b>${escapeHTML(a.title||"Nomsiz akkaunt")}</b>
 <p class="small">Quti: ${escapeHTML(boxInfo?.name||("ID "+a.box_id))}</p>
-<img class="account-thumb" src="${escapeHTML(a.image_url||"")}" alt="PUBG akkaunt rasmi">
 <p>Holati: ${a.sold?"Sotilgan":"Sotilmagan"}</p>
-<button class="dark deleteAccountButton">O‘CHIRISH</button>
-`;
-
+<button class="dark deleteAccountButton">O‘CHIRISH</button>`;
 box.appendChild(item);
-
-const del=item.querySelector(".deleteAccountButton");
-del.onclick=()=>deleteAccount(a.id,del);
+item.querySelector(".deleteAccountButton").onclick=()=>deleteAccount(a.id,item.querySelector(".deleteAccountButton"));
 });
 }
-
 async function deleteAccount(id,button){
-if(!currentUser||!isAdmin){
-message("Admin ruxsati yo‘q.");
-return;
-}
-
+if(!currentUser||!isAdmin){message("Admin ruxsati yo‘q.");return;}
 if(!confirm("Ushbu akkauntni o‘chirmoqchimisiz?"))return;
-
 button.disabled=true;
-
-const {error}=await db.from("pubg_accounts")
-.delete()
-.eq("id",id)
-.eq("sold",false);
-
-if(error){
-message("O‘chirishda xato: "+error.message);
-button.disabled=false;
-return;
-}
-
-message("Akkaunt o‘chirildi.");
-await loadAdminAccounts();
+const {error}=await db.from("pubg_accounts").delete().eq("id",id).eq("sold",false);
+if(error){message("O‘chirishda xato: "+error.message);button.disabled=false;return;}
+message("Akkaunt o‘chirildi.");await loadAdminAccounts();
 }
 
 /* DEPOZITLAR */
-
 async function loadAdminDeposits(){
-if(!currentUser||!isAdmin){
-message("Admin ruxsati yo‘q.");
-return;
-}
-
-const box=document.getElementById("adminDeposits");
-box.textContent="Yuklanmoqda...";
-
-const {data,error}=await db.from("deposits")
-.select("id,user_id,amount_uzs,exchange_rate,amount_try,receipt_path,status,admin_note,created_at")
-.order("created_at",{ascending:false})
-.limit(100);
-
-if(error){
-box.textContent="Xatolik: "+error.message;
-return;
-}
-
-if(!data||data.length===0){
-box.textContent="Depozit so‘rovlari yo‘q.";
-return;
-}
-
+if(!currentUser||!isAdmin){message("Admin ruxsati yo‘q.");return;}
+const box=document.getElementById("adminDeposits");box.textContent="Yuklanmoqda...";
+const {data,error}=await db.from("deposits").select("id,user_id,amount_uzs,exchange_rate,amount_try,receipt_path,status,admin_note,created_at").order("created_at",{ascending:false}).limit(100);
+if(error){box.textContent="Xatolik: "+error.message;return;}
+if(!data?.length){box.textContent="Depozit so‘rovlari yo‘q.";return;}
 box.innerHTML="";
-
 for(const d of data){
-const item=document.createElement("div");
-item.className="account";
-
+const item=document.createElement("div");item.className="account";
 const date=d.created_at?new Date(d.created_at).toLocaleString("uz-UZ"):"";
 const state=d.status==="pending"?"⏳ Kutilmoqda":d.status==="approved"?"✅ Tasdiqlangan":"❌ Rad etilgan";
-
-item.innerHTML=`
-<b>Depozit: ${escapeHTML(d.id)}</b>
+item.innerHTML=`<b>Depozit: ${escapeHTML(d.id)}</b>
 <p class="small">Foydalanuvchi ID: ${escapeHTML(d.user_id)}</p>
 <p>Summa: <b>${Number(d.amount_uzs).toLocaleString("uz-UZ")} so‘m</b></p>
-<p class="small">Sana: ${escapeHTML(date)}</p>
-<p class="status">${state}</p>
+<p class="small">Sana: ${escapeHTML(date)}</p><p class="status">${state}</p>
 <div class="receiptArea">Chek yuklanmoqda...</div>
-${d.status==="pending"?`
-<button class="green approveBtn">TASDIQLASH</button>
-<button class="dark rejectBtn">RAD ETISH</button>`:""}
-`;
-
+${d.status==="pending"?'<button class="green approveBtn">TASDIQLASH</button><button class="dark rejectBtn">RAD ETISH</button>':""}`;
 box.appendChild(item);
-
 const receiptArea=item.querySelector(".receiptArea");
-
-const {data:urlData,error:urlError}=await db.storage
-.from("deposit-receipts")
-.createSignedUrl(d.receipt_path,3600);
-
-if(urlError||!urlData?.signedUrl){
-receiptArea.textContent="Chek rasmini ochib bo‘lmadi.";
-}else{
-const img=document.createElement("img");
-img.src=urlData.signedUrl;
-img.alt="Depozit cheki";
-img.className="receipt-img";
-img.loading="lazy";
-receiptArea.textContent="";
-receiptArea.appendChild(img);
-}
-
-const approve=item.querySelector(".approveBtn");
-const reject=item.querySelector(".rejectBtn");
-
+const {data:urlData,error:urlError}=await db.storage.from("deposit-receipts").createSignedUrl(d.receipt_path,3600);
+if(urlError||!urlData?.signedUrl)receiptArea.textContent="Chek rasmini ochib bo‘lmadi.";
+else{const img=document.createElement("img");img.src=urlData.signedUrl;img.alt="Depozit cheki";img.className="receipt-img";img.loading="lazy";receiptArea.textContent="";receiptArea.appendChild(img);}
+const approve=item.querySelector(".approveBtn"),reject=item.querySelector(".rejectBtn");
 if(approve)approve.onclick=()=>reviewDeposit(d.id,"approved",approve);
 if(reject)reject.onclick=()=>reviewDeposit(d.id,"rejected",reject);
 }
 }
-
 async function reviewDeposit(id,action,button){
-if(!isAdmin){
-message("Admin ruxsati yo‘q.");
-return;
-}
-
-let note="";
-let rate=null;
-
+if(!isAdmin){message("Admin ruxsati yo‘q.");return;}
+let note="",rate=null;
 if(action==="approved"){
 rate=Number(document.getElementById("adminRate").value);
-if(!rate||rate<=0){
-message("1 TRY uchun so‘m kursini kiriting.");
-return;
-}
+if(!rate||rate<=0){message("1 TRY uchun so‘m kursini kiriting.");return;}
 note=prompt("Izoh (ixtiyoriy):")||"";
 }else{
 note=prompt("Rad etish sababi:")||"Rad etildi";
 if(!confirm("Ushbu depozitni rad etasizmi?"))return;
 }
-
 if(action==="approved"&&!confirm("Faqat haqiqiy to‘lov cheki tekshirilgan bo‘lsa tasdiqlang. Balansga pul qo‘shiladi."))return;
-
 button.disabled=true;
-
 try{
-const {data,error}=await db.rpc("review_deposit",{
-p_deposit_id:id,
-p_action:action,
-p_note:note,
-p_uzs_per_try:rate
-});
-
+const {data,error}=await db.rpc("review_deposit",{p_deposit_id:id,p_action:action,p_note:note,p_uzs_per_try:rate});
 if(error)throw error;
-
 message(action==="approved"?"Depozit tasdiqlandi, balans yangilandi.":"Depozit rad etildi.");
 await loadAdminDeposits();
-
-}catch(e){
-message("Amal bajarilmadi: "+e.message);
-button.disabled=false;
-}
+}catch(e){message("Amal bajarilmadi: "+e.message);button.disabled=false;}
 }
 
-function randomInfo(){
-if(!currentUser){
-message("Avval tizimga kiring.");
-openModal("login");
-return;
-}
-message("Random ochish hozircha demo rejimida. Haqiqiy xarid tizimi hali ulanmagan.");
+/* RANDOM ANIMATSIYA — DEMO */
+function randomInfo(boxId){
+if(!currentUser){message("Avval tizimga kiring.");openModal("login");return;}
+const box=boxes.find(b=>Number(b.id)===Number(boxId));
+if(!box){message("Random quti topilmadi.");return;}
+if(spinTimer)clearTimeout(spinTimer);
+const image=artForBox(box);
+document.getElementById("spinBoxName").textContent="🎁 "+box.name;
+document.getElementById("spinImage").src=image;
+document.getElementById("spinTitle").textContent="RANDOM OCHILMOQDA...";
+document.getElementById("spinNote").textContent="Bu animatsiya demo namoyishidir. Haqiqiy xarid va akkaunt berish tizimi hali ulanmagan.";
+document.getElementById("spinStage").classList.add("spinning");
+openModal("spinModal");
+spinTimer=setTimeout(()=>{
+document.getElementById("spinStage").classList.remove("spinning");
+document.getElementById("spinTitle").textContent="🎁 "+box.name;
+document.getElementById("spinNote").textContent="Demo animatsiya tugadi. Hozircha balansdan pul yechilmaydi va akkaunt berilmaydi.";
+},3500);
 }
 
 function copyCard(){
-navigator.clipboard.writeText("5614682710513310")
-.then(()=>message("Karta raqami nusxalandi!"))
-.catch(()=>message("Karta raqami: 5614 6827 1051 3310"));
+navigator.clipboard.writeText("5614682710513310").then(()=>message("Karta raqami nusxalandi!")).catch(()=>message("Karta raqami: 5614 6827 1051 3310"));
 }
-
 db.auth.onAuthStateChange((event,session)=>{
 currentUser=session?.user||null;
-
 if(!currentUser){
-isAdmin=false;
-updateHeader();
+isAdmin=false;updateHeader();
 document.getElementById("balance").textContent="₺0.00";
 document.getElementById("profileBalance").textContent="₺0.00";
 document.getElementById("profileEmail").textContent="Kirish amalga oshirilmagan";
-}else{
-setTimeout(()=>refreshUser(),0);
-}
+}else setTimeout(()=>refreshUser(),0);
 });
-
-async function start(){
-await refreshUser();
-await loadBoxes();
-}
-
+async function start(){await refreshUser();await loadBoxes();}
 start();
 </script>
 </body>
