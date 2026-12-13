@@ -195,12 +195,14 @@ const SUPABASE_KEY="sb_publishable_7pxTnbIsD6Nsh-b6wiwYfA_yvoYBPK4";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,isRegister=false,isAdmin=false,boxes=[],spinTimer=null,audioContext=null;
 
+/* SEN YUBORGAN 4 TA PUBG RASMI */
 const BOX_ART={
-BRONZE:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900",
-SILVER:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=900",
-GOLD:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900",
-VIP:"https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=900"
+BRONZE:"https://images.openai.com/static-rsc-4/l4JEPuEjAzXvmZ4ix-r5LP27wP4pIPYyTohvdDNeVaC1AuonnlhbLdLUjaeOaq7d2W3FVECCb-CDj6WSXTlVsOd-Uy-6Zef8taaV6WRbZsJDG7yaBjWlKQkNb4V8Q8tYFrctzOYr8Sr1GcctW-GOY7FZXX1t4L0ur003_ji5sMA?purpose=inline",
+SILVER:"https://images.openai.com/static-rsc-4/vgGjiNMTDxF98W4KmTwC7Vw8b8Moa1O8P7Tcvhztbclb8rHvQATbqQG9EpDjycOjNecofUrCvoJ0Z1pfhyMpRFnwh1mQNujcjihyQs9HWVYaIex59I6Aphvz04tuXacoQsVERi2b71iNERTqYcWWftJNBpFlqeHYWNFbuy1ogCI?purpose=inline",
+GOLD:"https://images.openai.com/static-rsc-4/FDL2ZCDssuhVTkm71omgWhj149m71lCXi6b74gByU8Gijl7ZwyeI9H7VUDAF8V4F6IvxM70lOWu-SxHZ1iPQ2SghEPKKuEHSdVHD46tW6igyjg-SzT3JLAf1AAvdu4TPW7GCCWeyHf_EN6ij-EHDEEDiUda_VYwBBNgTFUIrWVc?purpose=inline",
+VIP:"https://images.openai.com/static-rsc-4/RZCe1-sLYsPGz0n__OicCKStaQ-EybbbNWdShHhj21qzK9LbOQWIUYPpE4Ujq3rzJ8czL-llNmiLR_9xkmqAxHfzQ4dAyI9iM9Vp_eZwKFhbP4XnHIWJoVoPHA12b87JpM1GQDIGXaK8gZ4TnxooYwdVsU65VC4bkOxMpMnbtAY?purpose=inline"
 };
+
 function artForBox(box){
 const n=String(box.name||"").toUpperCase();
 if(n.includes("BRONZE"))return BOX_ART.BRONZE;
@@ -212,6 +214,7 @@ return BOX_ART.BRONZE;
 function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function message(t){const e=document.getElementById("message");e.textContent=t;e.style.display="block";window.scrollTo({top:0,behavior:"smooth"});}
 function hideMessage(){document.getElementById("message").style.display="none";}
+
 async function loadBoxes(){
 const {data,error}=await db.from("boxes").select("id,name,price_try,image_url,active").eq("active",true).order("id");
 if(error){message("Random qutilarni yuklashda xato: "+error.message);return;}
