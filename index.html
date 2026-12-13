@@ -17,9 +17,8 @@ button{border:1px solid #d9a923;border-radius:9px;padding:12px 17px;background:l
 button:hover{transform:translateY(-2px);box-shadow:0 0 22px #f5c54255}
 button:disabled{opacity:.5;cursor:not-allowed}
 button.secondary,button.dark{background:#211d12;color:#f5d477;border-color:#69521d}
-button.green{background:linear-gradient(135deg,#ffe28a,#d89b16);color:#171006}
-button.blue{background:#211d12;color:#f5d477}
-header{padding:18px 5%;background:#0c0b08eF;border-bottom:1px solid #69521d;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 5px 30px #000}
+button.green,button.blue{background:#211d12;color:#f5d477}
+header{padding:18px 5%;background:#0c0b08ef;border-bottom:1px solid #69521d;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;box-shadow:0 5px 30px #000}
 .logo{font-size:30px;font-weight:1000;letter-spacing:2px;color:var(--gold);text-shadow:0 0 18px #d99a00aa}
 nav{display:flex;gap:7px;flex-wrap:wrap;padding:13px 5%;background:#100e09;border-bottom:1px solid #493914}
 nav button{background:#211c10;color:#f4d477;border-color:#5e491b;font-size:12px}
@@ -73,7 +72,7 @@ hr{border:0;border-top:1px solid #493914;margin:17px 0}
 @keyframes pulse{from{opacity:.25;transform:scale(.97)}to{opacity:1;transform:scale(1)}}
 .spin-stage.spinning img{animation:zoomspin .45s infinite alternate}
 @keyframes zoomspin{from{transform:scale(1) rotate(-1deg)}to{transform:scale(1.13) rotate(1deg)}}
-.result-note{background:#100e09;border:1px solid #66501c;border-radius:10px;padding:15px;line-height:1.7;color:#e7d7a9}
+.result-note{background:#100e09;border:1px solid #66501c;border-radius:10px;padding:15px;line-height:1.7;color:#e7d7a9;white-space:pre-line;overflow-wrap:anywhere}
 .feature{padding:18px;border:1px solid #59451b;background:#15120b;border-radius:13px}
 .feature b{color:var(--gold2)}
 @media(max-width:550px){header{padding:14px 4%}.container{padding:18px 4%}nav{padding:10px 3%}nav button{font-size:10px;padding:10px 8px}.hero{padding:55px 12px}.hero p{letter-spacing:1px}}
@@ -112,7 +111,7 @@ hr{border:0;border-top:1px solid #493914;margin:17px 0}
 <button onclick="openDeposit()">BALANS TO‘LDIRISH</button>
 </div>
 <h2>✦ PREMIUM RANDOM QUTILAR</h2>
-<p class="small">O‘zingizga mos qutini tanlang va demo animatsiyani sinab ko‘ring.</p>
+<p class="small">Qutini tanlang va omadingizni sinab ko‘ring.</p>
 <div class="grid" id="boxGrid"></div>
 <div class="grid">
 <div class="feature"><b>✦ PREMIUM PLATFORM</b><p class="small">Zamonaviy va qulay PUBG market tajribasi.</p></div>
@@ -123,7 +122,7 @@ hr{border:0;border-top:1px solid #493914;margin:17px 0}
 
 <section id="boxes" style="display:none">
 <h2>✦ BARCHA RANDOMLAR</h2>
-<p class="small">Qutilar ochilishi hozircha demo namoyish rejimida.</p>
+<p class="small">Qutini ochishdan oldin narxini tekshiring.</p>
 <div class="grid" id="boxGrid2"></div>
 </section>
 
@@ -131,7 +130,7 @@ hr{border:0;border-top:1px solid #493914;margin:17px 0}
 <h2>SHAXSIY KABINET</h2>
 <div class="balance"><p>EMAIL</p><strong id="profileEmail" style="font-size:17px">Kirish amalga oshirilmagan</strong><br><br><p>Balans</p><strong id="profileBalance">₺0.00</strong></div>
 <h3>DEPOZITLARIM</h3><div id="myDeposits" class="small">Kirish amalga oshirilmagan.</div>
-<h3 style="margin-top:20px">MENING AKKAUNTLARIM</h3><div id="wins" class="small">Hozircha akkauntlar yo‘q.</div>
+<h3 style="margin-top:20px">OXIRGI YUTUG‘IM</h3><div id="wins" class="small">Hozircha akkauntlar yo‘q.</div>
 </section>
 
 <section id="adminSection">
@@ -183,7 +182,7 @@ hr{border:0;border-top:1px solid #493914;margin:17px 0}
 <div class="spin-title" id="spinTitle">RANDOM OCHILMOQDA...</div>
 <div class="spin-ring"></div>
 </div>
-<div class="result-note" id="spinNote">Demo namoyish. Haqiqiy xarid va akkaunt berish tizimi ulanmagan.</div>
+<div class="result-note" id="spinNote">Omadingizni sinab ko‘ring!</div>
 <button class="dark" style="width:100%" onclick="closeModal('spinModal')">YOPISH</button>
 </div></div>
 
@@ -194,8 +193,8 @@ const SUPABASE_URL="https://jihjpjhpvnxjnknfxsqf.supabase.co";
 const SUPABASE_KEY="sb_publishable_7pxTnbIsD6Nsh-b6wiwYfA_yvoYBPK4";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,isRegister=false,isAdmin=false,boxes=[],spinTimer=null,audioContext=null;
+let openingBox=false;
 
-/* SEN YUBORGAN 4 TA PUBG RASMI */
 const BOX_ART={
 BRONZE:"https://images.openai.com/static-rsc-4/l4JEPuEjAzXvmZ4ix-r5LP27wP4pIPYyTohvdDNeVaC1AuonnlhbLdLUjaeOaq7d2W3FVECCb-CDj6WSXTlVsOd-Uy-6Zef8taaV6WRbZsJDG7yaBjWlKQkNb4V8Q8tYFrctzOYr8Sr1GcctW-GOY7FZXX1t4L0ur003_ji5sMA?purpose=inline",
 SILVER:"https://images.openai.com/static-rsc-4/vgGjiNMTDxF98W4KmTwC7Vw8b8Moa1O8P7Tcvhztbclb8rHvQATbqQG9EpDjycOjNecofUrCvoJ0Z1pfhyMpRFnwh1mQNujcjihyQs9HWVYaIex59I6Aphvz04tuXacoQsVERi2b71iNERTqYcWWftJNBpFlqeHYWNFbuy1ogCI?purpose=inline",
@@ -372,7 +371,6 @@ try{const {error}=await db.rpc("review_deposit",{p_deposit_id:id,p_action:action
 catch(e){message("Amal bajarilmadi: "+e.message);button.disabled=false;}
 }
 
-/* OVOZLI RANDOM DEMO */
 function playSpinSound(){
 try{
 const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
@@ -389,29 +387,95 @@ g.gain.setValueAtTime(.0001,start+2.35);g.gain.exponentialRampToValueAtTime(.2,s
 end.connect(g);g.connect(ctx.destination);end.start(start+2.35);end.stop(start+3.15);
 }catch(e){console.log("Audio unavailable",e);}
 }
-function randomInfo(boxId){
-if(!currentUser){message("Avval tizimga kiring.");openModal("login");return;}
-const box=boxes.find(b=>Number(b.id)===Number(boxId));if(!box){message("Random quti topilmadi.");return;}
-if(spinTimer)clearTimeout(spinTimer);
+
+/* HAQIQIY RANDOM OCHISH */
+async function randomInfo(boxId){
+if(!currentUser){
+message("Avval tizimga kiring.");
+openModal("login");
+return;
+}
+if(openingBox)return;
+
+const box=boxes.find(b=>Number(b.id)===Number(boxId));
+if(!box){
+message("Random quti topilmadi.");
+return;
+}
+
+openingBox=true;
+const title=document.getElementById("spinTitle");
+const note=document.getElementById("spinNote");
+const stage=document.getElementById("spinStage");
+const openButtons=document.querySelectorAll(".box-content button");
+
+openButtons.forEach(b=>b.disabled=true);
+
 document.getElementById("spinBoxName").textContent="✦ "+box.name;
 document.getElementById("spinImage").src=artForBox(box);
-document.getElementById("spinTitle").textContent="RANDOM OCHILMOQDA...";
-document.getElementById("spinNote").textContent="Demo animatsiya. Haqiqiy xarid va akkaunt berish tizimi hali ulanmagan.";
-document.getElementById("spinStage").classList.add("spinning");
-openModal("spinModal");playSpinSound();
-spinTimer=setTimeout(()=>{
-document.getElementById("spinStage").classList.remove("spinning");
-document.getElementById("spinTitle").textContent="✦ "+box.name;
-document.getElementById("spinNote").textContent="Demo animatsiya tugadi. Hozircha balansdan pul yechilmaydi va akkaunt berilmaydi.";
-},3500);
+title.textContent="RANDOM OCHILMOQDA...";
+note.textContent="Balans tekshirilmoqda. Omad tilaymiz!";
+stage.classList.add("spinning");
+openModal("spinModal");
+playSpinSound();
+
+try{
+const {data,error}=await db.rpc("open_random_box",{
+p_box_id:Number(boxId)
+});
+
+if(error)throw error;
+if(!data||data.success!==true)throw new Error("Serverdan yutuq ma'lumoti kelmadi.");
+
+await new Promise(resolve=>{
+spinTimer=setTimeout(resolve,3500);
+});
+
+stage.classList.remove("spinning");
+title.textContent="🎉 SIZNING YUTUG‘INGIZ!";
+
+const result=
+"AKKAUNT: "+(data.account_title||"PUBG AKKAUNT")+
+"\n\nLOGIN: "+data.login+
+"\nPAROL: "+data.password+
+"\n\nQUTI NARXI: "+Number(data.price_try).toFixed(2)+" TRY"+
+"\n\nAkkaunt ma'lumotlarini saqlab oling.";
+
+note.textContent=result;
+document.getElementById("wins").textContent=result;
+
+await loadProfile();
+
+}catch(e){
+stage.classList.remove("spinning");
+title.textContent="OCHISH AMALGA OSHMADI";
+note.textContent=e.message||"Noma'lum xatolik";
+message("Xatolik: "+(e.message||"Random ochilmadi."));
+}finally{
+openingBox=false;
+openButtons.forEach(b=>b.disabled=false);
 }
-function copyCard(){navigator.clipboard.writeText("5614682710513310").then(()=>message("Karta raqami nusxalandi!")).catch(()=>message("Karta raqami: 5614 6827 1051 3310"));}
+}
+
+function copyCard(){
+navigator.clipboard.writeText("5614682710513310").then(()=>message("Karta raqami nusxalandi!")).catch(()=>message("Karta raqami: 5614 6827 1051 3310"));
+}
+
 db.auth.onAuthStateChange((event,session)=>{
 currentUser=session?.user||null;
-if(!currentUser){isAdmin=false;updateHeader();document.getElementById("balance").textContent="₺0.00";document.getElementById("profileBalance").textContent="₺0.00";document.getElementById("profileEmail").textContent="Kirish amalga oshirilmagan";}
-else setTimeout(()=>refreshUser(),0);
+if(!currentUser){
+isAdmin=false;
+updateHeader();
+document.getElementById("balance").textContent="₺0.00";
+document.getElementById("profileBalance").textContent="₺0.00";
+document.getElementById("profileEmail").textContent="Kirish amalga oshirilmagan";
+}else setTimeout(()=>refreshUser(),0);
 });
-async function start(){await refreshUser();await loadBoxes();}
+
+async function start(){
+await refreshUser();
+await loadBoxes();
+}
 start();
 </script>
 </body>
