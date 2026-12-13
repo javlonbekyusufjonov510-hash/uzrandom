@@ -4,39 +4,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>uzRANDOM | PUBG MARKET</title>
+<title>uzRANDOM | PREMIUM PUBG MARKET</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#0b0d12;color:white;font-family:Arial,sans-serif}
-header{background:#141720;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292d38}
-.logo{font-size:27px;font-weight:900;color:#ff3434}
-button{border:0;padding:12px 18px;border-radius:9px;background:#ed303b;color:white;font-weight:bold;cursor:pointer;margin:3px}
-button:disabled{opacity:.5}
-nav{display:flex;gap:10px;flex-wrap:wrap;padding:15px 5%;background:#11141c}
-nav button{background:#222733}
-.container{padding:25px 5%;max-width:1200px;margin:auto}
-.hero{text-align:center;padding:45px 10px}
-.hero h1{font-size:38px;margin-bottom:12px}
-.hero p{color:#aab0bf}
-.balance{background:#171b26;border:1px solid #303746;padding:20px;border-radius:15px;margin:15px 0}
-.balance strong{font-size:30px;color:#36df9a}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:20px}
-.card{background:#171b26;border:1px solid #303746;border-radius:14px;padding:15px}
-.card img{width:100%;height:145px;object-fit:cover;border-radius:10px}
+body{background:#090b10;color:#f5f5f5;font-family:Arial,sans-serif}
+header{padding:17px 5%;background:#12151d;border-bottom:1px solid #292e3a;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:900;color:#ff343f}
+button{border:0;border-radius:9px;padding:12px 17px;background:#ed303b;color:white;font-weight:bold;cursor:pointer;margin:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.secondary{background:#303746}
+button.green{background:#159b68}
+button.dark{background:#242a36}
+nav{display:flex;gap:7px;flex-wrap:wrap;padding:13px 5%;background:#10131a;border-bottom:1px solid #272c37}
+nav button{background:#222936}
+.container{max-width:1200px;margin:auto;padding:25px 5%}
+.hero{text-align:center;padding:55px 10px}
+.hero h1{font-size:clamp(28px,5vw,45px);margin-bottom:13px}
+.hero p,.muted{color:#a4aaba}
+.balance{background:linear-gradient(130deg,#191e2b,#11151e);border:1px solid #30394b;border-radius:16px;padding:22px;margin:18px 0}
+.balance strong{font-size:30px;color:#39df9b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:17px;margin:20px 0}
+.card,.panel{background:#151a24;border:1px solid #303746;border-radius:15px;padding:17px}
+.card img{width:100%;height:150px;object-fit:cover;border-radius:10px}
 .card h3{margin:13px 0}
-.price{font-size:25px;color:#39dc9a;font-weight:bold;margin:12px 0}
-.modal{display:none;position:fixed;inset:0;background:#000c;align-items:center;justify-content:center;padding:20px;overflow-y:auto;z-index:10}
-.modalbox{background:#1a1e29;border:1px solid #42495a;padding:25px;border-radius:15px;width:100%;max-width:420px}
-input{width:100%;padding:13px;margin:10px 0;background:#0c1018;border:1px solid #454c5c;color:white;border-radius:8px}
-.small{color:#9da5b6;font-size:13px;margin:10px 0;line-height:1.5}
-.card-info{background:#101722;border:1px solid #3c4658;border-radius:12px;padding:16px;margin:15px 0}
-.owner{font-size:16px;font-weight:bold;margin:8px 0 15px}
-.number{font-size:21px;font-weight:bold;letter-spacing:1px;color:#39dc9a;margin:8px 0}
-.copy-btn{background:#303b4e;width:100%;margin-top:10px}
-footer{text-align:center;padding:30px;color:#8c93a2}
-#message{padding:12px;border-radius:8px;margin:10px 0;display:none;background:#252d3b;color:#fff}
-.account{background:#171b26;border:1px solid #303746;padding:15px;border-radius:10px;margin:10px 0}
+.price{font-size:25px;color:#39df9b;font-weight:bold;margin:12px 0}
+section{margin-bottom:25px}
+input,textarea{width:100%;padding:13px;margin:8px 0;background:#0c1018;border:1px solid #454c5c;color:white;border-radius:8px}
+input[type=file]{padding:10px}
+.small{font-size:13px;color:#aab1c0;line-height:1.6;margin:9px 0}
+.modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:15px;overflow:auto;z-index:20}
+.modalbox{background:#191e29;border:1px solid #42495a;padding:23px;border-radius:15px;width:100%;max-width:440px;margin:auto}
+.card-info{background:#101722;border:1px solid #3c4658;border-radius:12px;padding:15px;margin:15px 0}
+.owner{font-weight:bold;margin:8px 0 15px}
+.number{font-size:20px;font-weight:bold;letter-spacing:1px;color:#39dc9a;margin:8px 0}
+.copy-btn{background:#303b4e;width:100%}
+.account{background:#101722;border:1px solid #303746;padding:14px;border-radius:10px;margin:10px 0;overflow-wrap:anywhere}
+#message{padding:13px;border-radius:9px;margin:10px 0;display:none;background:#252d3b}
+#adminSection{display:none}
+.admin-title{color:#ff555e;margin-bottom:15px}
+.receipt-img{display:block;width:100%;max-width:380px;border-radius:10px;margin:12px 0;border:1px solid #42495a}
+.status{font-weight:bold;margin:8px 0}
+footer{text-align:center;padding:30px;color:#858d9e}
+hr{border:0;border-top:1px solid #303746;margin:17px 0}
+@media(max-width:550px){header{padding:14px 4%}.container{padding:20px 4%}nav{padding:10px 3%}nav button{font-size:11px;padding:10px}}
 </style>
 </head>
 <body>
@@ -45,7 +56,7 @@ footer{text-align:center;padding:30px;color:#8c93a2}
 <div class="logo">🇺🇿 uzRANDOM</div>
 <div>
 <button id="authButton" onclick="openModal('login')">KIRISH</button>
-<button id="logoutButton" onclick="logout()" style="display:none;background:#333">CHIQISH</button>
+<button id="logoutButton" class="secondary" onclick="logout()" style="display:none">CHIQISH</button>
 </div>
 </header>
 
@@ -54,6 +65,7 @@ footer{text-align:center;padding:30px;color:#8c93a2}
 <button onclick="show('boxes')">RANDOM BOX</button>
 <button onclick="show('profile')">KABINET</button>
 <button onclick="openDeposit()">+ DEPOZIT</button>
+<button id="adminNav" onclick="show('adminSection')" style="display:none;background:#a51f2a">ADMIN PANEL</button>
 </nav>
 
 <main class="container">
@@ -63,6 +75,7 @@ footer{text-align:center;padding:30px;color:#8c93a2}
 <div class="hero">
 <h1>🔥 uzRANDOM MARKET</h1>
 <p>PUBG MOBILE ACCOUNT MARKET</p>
+<p class="small">PREMIUM ACCOUNT PLATFORM</p>
 </div>
 <div class="balance">
 <p>MENING BALANSIM</p>
@@ -76,6 +89,7 @@ footer{text-align:center;padding:30px;color:#8c93a2}
 
 <section id="boxes" style="display:none">
 <h2>🎁 BARCHA RANDOMLAR</h2>
+<p class="small">Hozircha demo rejim. Haqiqiy xarid tizimi ulanmagan.</p>
 <div class="grid" id="boxGrid2"></div>
 </section>
 
@@ -84,14 +98,27 @@ footer{text-align:center;padding:30px;color:#8c93a2}
 <div class="balance">
 <p>EMAIL</p>
 <strong id="profileEmail" style="font-size:17px">Kirish amalga oshirilmagan</strong>
-<br><br>
-<p>Balans</p>
+<br><br><p>Balans</p>
 <strong id="profileBalance">₺0.00</strong>
 </div>
 <h3>💳 DEPOZITLARIM</h3>
 <div id="myDeposits" class="small">Kirish amalga oshirilmagan.</div>
 <h3 style="margin-top:20px">🎮 MENING AKKAUNTLARIM</h3>
 <div id="wins" class="small">Hozircha akkauntlar yo‘q.</div>
+</section>
+
+<section id="adminSection">
+<h2 class="admin-title">🔐 ADMIN PANEL</h2>
+<div class="panel">
+<h3>💱 TRY KURSI</h3>
+<p class="small">1 TRY necha so‘m ekanini kiriting. Masalan, 350.</p>
+<input id="adminRate" type="number" min="1" placeholder="1 TRY = necha so‘m?">
+<button class="green" onclick="loadAdminDeposits()">DEPOZITLARNI YANGILASH</button>
+</div>
+<div class="panel" style="margin-top:17px">
+<h3>📋 DEPOZIT SO‘ROVLARI</h3>
+<div id="adminDeposits" class="small">Yuklanmoqda...</div>
+</div>
 </section>
 </main>
 
@@ -104,10 +131,10 @@ footer{text-align:center;padding:30px;color:#8c93a2}
 <input id="email" type="email" placeholder="Email manzilingiz">
 <input id="password" type="password" placeholder="Parol">
 <button id="authSubmit" onclick="authenticate()">KIRISH</button>
-<button onclick="toggleRegister()" style="background:#303b4e">RO‘YXATDAN O‘TISH</button>
-<button onclick="resetPassword()" style="background:#303b4e">PAROLNI TIKLASH</button>
-<button onclick="closeModal('login')" style="background:#555">YOPISH</button>
-<p class="small">Ro‘yxatdan o‘tishda haqiqiy email manzilingizni kiriting.</p>
+<button class="secondary" onclick="toggleRegister()">RO‘YXATDAN O‘TISH</button>
+<button class="secondary" onclick="resetPassword()">PAROLNI TIKLASH</button>
+<button class="dark" onclick="closeModal('login')">YOPISH</button>
+<p class="small">Haqiqiy email va kamida 6 belgili parol kiriting.</p>
 </div>
 </div>
 
@@ -122,32 +149,38 @@ footer{text-align:center;padding:30px;color:#8c93a2}
 <div class="number">5614 6827 1051 3310</div>
 <button class="copy-btn" onclick="copyCard()">📋 KARTA RAQAMINI NUSXALASH</button>
 </div>
-<p class="small">Kartaga pul o‘tkazing. Keyin summa va to‘lov chekini yuboring.</p>
+<p class="small">Kartaga pul o‘tkazing. Keyin summa va chekni yuboring.</p>
 <input id="depositAmount" type="number" min="1000" placeholder="Summa (so‘m)">
 <input id="receipt" type="file" accept="image/*">
-<p class="small">Chek admin tekshiruvidan o‘tadi. Tasdiqlanmaguncha balansga pul qo‘shilmaydi.</p>
+<p class="small">Chek admin tomonidan tekshiriladi. Tasdiqlanmaguncha balansga pul qo‘shilmaydi.</p>
 <button id="depositButton" onclick="sendDeposit()">CHEK YUBORISH</button>
-<button onclick="closeModal('deposit')" style="background:#555">YOPISH</button>
+<button class="dark" onclick="closeModal('deposit')">YOPISH</button>
 </div>
 </div>
 
 <footer>uzRANDOM © 2026 | PUBG ACCOUNT MARKET</footer>
 
 <script>
-const SUPABASE_URL = "https://jihjpjhpvnxjnknfxsqf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_7pxTnbIsD6Nsh-b6wiwYfA_yvoYBPK4";
+const SUPABASE_URL="https://jihjpjhpvnxjnknfxsqf.supabase.co";
+const SUPABASE_KEY="sb_publishable_7pxTnbIsD6Nsh-b6wiwYfA_yvoYBPK4";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const boxes = [
+const boxes=[
 {name:"BRONZE RANDOM",price:50,img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"},
 {name:"SILVER RANDOM",price:100,img:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"},
 {name:"GOLD RANDOM",price:250,img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=600"},
 {name:"VIP RANDOM",price:500,img:"https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600"}
 ];
 
-let isRegister = false;
-let currentUser = null;
+let currentUser=null;
+let isRegister=false;
+let isAdmin=false;
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
 
 function message(text){
 const el=document.getElementById("message");
@@ -160,7 +193,7 @@ function drawBoxes(){
 ["boxGrid","boxGrid2"].forEach(id=>{
 document.getElementById(id).innerHTML=boxes.map((b,i)=>`
 <div class="card">
-<img src="${b.img}">
+<img src="${b.img}" alt="PUBG">
 <h3>${b.name}</h3>
 <div class="price">₺${b.price}</div>
 <button onclick="randomInfo(${i})">RANDOM OCHISH</button>
@@ -169,19 +202,20 @@ document.getElementById(id).innerHTML=boxes.map((b,i)=>`
 }
 
 function show(id){
-["home","boxes","profile"].forEach(x=>{
+["home","boxes","profile","adminSection"].forEach(x=>{
 document.getElementById(x).style.display="none";
 });
+if(id==="adminSection"&&!isAdmin){
+message("Admin panelga ruxsat yo‘q.");
+return;
+}
 document.getElementById(id).style.display="block";
-if(id==="profile") loadProfile();
+if(id==="profile")loadProfile();
+if(id==="adminSection")loadAdminDeposits();
 }
 
-function openModal(id){
-document.getElementById(id).style.display="flex";
-}
-function closeModal(id){
-document.getElementById(id).style.display="none";
-}
+function openModal(id){document.getElementById(id).style.display="flex";}
+function closeModal(id){document.getElementById(id).style.display="none";}
 
 function toggleRegister(){
 isRegister=!isRegister;
@@ -194,148 +228,119 @@ async function authenticate(){
 const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
 const username=document.getElementById("username").value.trim();
-
-if(!email || !password){
-message("Email va parolni kiriting.");
-return;
-}
-if(password.length<6){
-message("Parol kamida 6 ta belgidan iborat bo‘lsin.");
-return;
-}
+if(!email||!password){message("Email va parolni kiriting.");return;}
+if(password.length<6){message("Parol kamida 6 ta belgidan iborat bo‘lsin.");return;}
+if(isRegister&&!username){message("Ismingizni kiriting.");return;}
 
 const btn=document.getElementById("authSubmit");
 btn.disabled=true;
-
 try{
 if(isRegister){
-if(!username){
-message("Ismingizni kiriting.");
-return;
-}
-const {data,error}=await db.auth.signUp({
-email,
-password,
-options:{data:{username}}
-});
-if(error) throw error;
-
+const {data,error}=await db.auth.signUp({email,password,options:{data:{username}}});
+if(error)throw error;
 if(data.session){
-message("Ro‘yxatdan o‘tildi! Hisobingizga kirdingiz.");
+message("Ro‘yxatdan o‘tildi!");
 closeModal("login");
+await refreshUser();
 }else{
-message("Ro‘yxatdan o‘tish muvaffaqiyatli. Emailingizga tasdiqlash xabari yuborildi. Emailni tasdiqlab, keyin kiring.");
+message("Ro‘yxatdan o‘tildi. Email tasdiqlash sozlamasini tekshiring.");
 }
 }else{
 const {error}=await db.auth.signInWithPassword({email,password});
-if(error) throw error;
+if(error)throw error;
 message("Muvaffaqiyatli kirdingiz!");
 closeModal("login");
+await refreshUser();
 }
-}catch(e){
-message("Xatolik: "+e.message);
-}finally{
-btn.disabled=false;
-}
+}catch(e){message("Xatolik: "+e.message);}
+finally{btn.disabled=false;}
 }
 
 async function resetPassword(){
 const email=document.getElementById("email").value.trim();
-if(!email){
-message("Avval email manzilingizni kiriting.");
-return;
-}
+if(!email){message("Avval email manzilingizni kiriting.");return;}
 try{
-const {error}=await db.auth.resetPasswordForEmail(email,{
-redirectTo:window.location.origin+window.location.pathname
-});
-if(error) throw error;
+const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
+if(error)throw error;
 message("Parolni tiklash havolasi emailingizga yuborildi.");
-}catch(e){
-message("Xatolik: "+e.message);
-}
+}catch(e){message("Xatolik: "+e.message);}
 }
 
 async function logout(){
 await db.auth.signOut();
+currentUser=null;
+isAdmin=false;
+updateHeader();
 message("Hisobdan chiqdingiz.");
+show("home");
+}
+
+function updateHeader(){
+document.getElementById("authButton").style.display=currentUser?"none":"inline-block";
+document.getElementById("logoutButton").style.display=currentUser?"inline-block":"none";
+document.getElementById("adminNav").style.display=isAdmin?"inline-block":"none";
+}
+
+async function refreshUser(){
+const {data}=await db.auth.getSession();
+currentUser=data.session?.user||null;
+isAdmin=false;
+if(currentUser){
+const {data:adminData,error}=await db.from("admin_users").select("user_id").eq("user_id",currentUser.id).maybeSingle();
+if(!error&&adminData)isAdmin=true;
+await loadProfile();
+}
+updateHeader();
 }
 
 async function loadProfile(){
 if(!currentUser)return;
-document.getElementById("profileEmail").textContent=currentUser.email;
-const {data,error}=await db.from("profiles")
-.select("balance_try,username")
-.eq("id",currentUser.id).maybeSingle();
-
-if(error){
-message("Profilni yuklashda xato: "+error.message);
-return;
-}
+document.getElementById("profileEmail").textContent=currentUser.email||"";
+const {data,error}=await db.from("profiles").select("balance_try,username").eq("id",currentUser.id).maybeSingle();
+if(error){message("Profilni yuklashda xato: "+error.message);return;}
 const balance=Number(data?.balance_try||0).toFixed(2);
 document.getElementById("balance").textContent="₺"+balance;
 document.getElementById("profileBalance").textContent="₺"+balance;
 
 const {data:deposits,error:depositError}=await db.from("deposits")
-.select("amount_uzs,status,created_at")
-.eq("user_id",currentUser.id)
-.order("created_at",{ascending:false});
+.select("amount_uzs,status,created_at,amount_try")
+.eq("user_id",currentUser.id).order("created_at",{ascending:false});
 
 if(depositError){
-document.getElementById("myDeposits").textContent="Depozitlarni yuklab bo‘lmadi.";
-}else if(!deposits || deposits.length===0){
+document.getElementById("myDeposits").textContent="Depozitlarni yuklab bo‘lmadi: "+depositError.message;
+}else if(!deposits||deposits.length===0){
 document.getElementById("myDeposits").textContent="Hozircha depozitlar yo‘q.";
 }else{
 document.getElementById("myDeposits").innerHTML=deposits.map(d=>`
 <div class="account">
 Summa: ${Number(d.amount_uzs).toLocaleString("uz-UZ")} so‘m<br>
+TRY: ${d.amount_try==null?"—":"₺"+Number(d.amount_try).toFixed(2)}<br>
 Holati: ${d.status==="pending"?"⏳ Tekshirilmoqda":d.status==="approved"?"✅ Tasdiqlangan":"❌ Rad etilgan"}
 </div>`).join("");
 }
 }
 
 function openDeposit(){
-if(!currentUser){
-message("Depozit yuborish uchun avval email orqali kiring.");
-openModal("login");
-return;
-}
+if(!currentUser){message("Depozit uchun avval tizimga kiring.");openModal("login");return;}
 openModal("deposit");
 }
 
 async function sendDeposit(){
-if(!currentUser){
-message("Avval tizimga kiring.");
-return;
-}
+if(!currentUser){message("Avval tizimga kiring.");return;}
 const amount=Number(document.getElementById("depositAmount").value);
 const file=document.getElementById("receipt").files[0];
-
-if(!amount || amount<=0 || !file){
-message("Summa va chekni kiriting.");
-return;
-}
-if(!file.type.startsWith("image/")){
-message("Faqat rasm formatidagi chekni yuboring.");
-return;
-}
-if(file.size>5*1024*1024){
-message("Chek rasmi 5 MB dan kichik bo‘lishi kerak.");
-return;
-}
+if(!amount||amount<1000||!file){message("Kamida 1000 so‘m va chek rasmini kiriting.");return;}
+if(!file.type.startsWith("image/")){message("Faqat rasm formatidagi chek yuboring.");return;}
+if(file.size>5*1024*1024){message("Chek 5 MB dan kichik bo‘lishi kerak.");return;}
 
 const btn=document.getElementById("depositButton");
 btn.disabled=true;
-
+let path=null;
 try{
 const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-const path=currentUser.id+"/"+Date.now()+"_"+safeName;
-
-const {error:uploadError}=await db.storage
-.from("deposit-receipts")
-.upload(path,file,{upsert:false,contentType:file.type});
-
-if(uploadError) throw uploadError;
+path=currentUser.id+"/"+Date.now()+"_"+safeName;
+const {error:uploadError}=await db.storage.from("deposit-receipts").upload(path,file,{upsert:false,contentType:file.type});
+if(uploadError)throw uploadError;
 
 const {error:insertError}=await db.from("deposits").insert({
 user_id:currentUser.id,
@@ -343,23 +348,103 @@ amount_uzs:amount,
 receipt_path:path,
 status:"pending"
 });
-
 if(insertError){
 await db.storage.from("deposit-receipts").remove([path]);
 throw insertError;
 }
-
-message("Chek muvaffaqiyatli yuborildi! Admin tekshiruvini kuting.");
+message("Chek yuborildi! Admin tekshiruvini kuting.");
 document.getElementById("depositAmount").value="";
 document.getElementById("receipt").value="";
 closeModal("deposit");
 await loadProfile();
-
-}catch(e){
-message("Depozit yuborishda xato: "+e.message);
-}finally{
-btn.disabled=false;
+}catch(e){message("Depozit yuborishda xato: "+e.message);}
+finally{btn.disabled=false;}
 }
+
+async function loadAdminDeposits(){
+if(!currentUser||!isAdmin){message("Admin ruxsati yo‘q.");return;}
+const box=document.getElementById("adminDeposits");
+box.textContent="Yuklanmoqda...";
+const {data,error}=await db.from("deposits")
+.select("id,user_id,amount_uzs,exchange_rate,amount_try,receipt_path,status,admin_note,created_at")
+.order("created_at",{ascending:false}).limit(100);
+
+if(error){box.textContent="Xatolik: "+error.message;return;}
+if(!data||data.length===0){box.textContent="Depozit so‘rovlari yo‘q.";return;}
+
+box.innerHTML="";
+for(const d of data){
+const item=document.createElement("div");
+item.className="account";
+const date=d.created_at?new Date(d.created_at).toLocaleString("uz-UZ"):"";
+const state=d.status==="pending"?"⏳ Kutilmoqda":d.status==="approved"?"✅ Tasdiqlangan":"❌ Rad etilgan";
+item.innerHTML=`
+<b>Depozit: ${escapeHTML(d.id)}</b>
+<p class="small">Foydalanuvchi ID: ${escapeHTML(d.user_id)}</p>
+<p>Summa: <b>${Number(d.amount_uzs).toLocaleString("uz-UZ")} so‘m</b></p>
+<p class="small">Sana: ${escapeHTML(date)}</p>
+<p class="status">${state}</p>
+<div class="receiptArea">Chek yuklanmoqda...</div>
+${d.status==="pending"?`
+<button class="green approveBtn">TASDIQLASH</button>
+<button class="dark rejectBtn">RAD ETISH</button>`:""}
+`;
+box.appendChild(item);
+
+const receiptArea=item.querySelector(".receiptArea");
+const {data:urlData,error:urlError}=await db.storage.from("deposit-receipts").createSignedUrl(d.receipt_path,3600);
+if(urlError||!urlData?.signedUrl){
+receiptArea.textContent="Chek rasmini ochib bo‘lmadi: "+(urlError?.message||"URL yo‘q");
+}else{
+const img=document.createElement("img");
+img.src=urlData.signedUrl;
+img.alt="Depozit cheki";
+img.className="receipt-img";
+img.loading="lazy";
+receiptArea.textContent="";
+receiptArea.appendChild(img);
+}
+const approve=item.querySelector(".approveBtn");
+const reject=item.querySelector(".rejectBtn");
+if(approve)approve.onclick=()=>reviewDeposit(d.id,"approved",approve);
+if(reject)reject.onclick=()=>reviewDeposit(d.id,"rejected",reject);
+}
+}
+
+async function reviewDeposit(id,action,button){
+if(!isAdmin){message("Admin ruxsati yo‘q.");return;}
+let note="";
+let rate=null;
+if(action==="approved"){
+rate=Number(document.getElementById("adminRate").value);
+if(!rate||rate<=0){message("1 TRY uchun so‘m kursini kiriting.");return;}
+note=prompt("Izoh (ixtiyoriy):")||"";
+}else{
+note=prompt("Rad etish sababi:")||"Rad etildi";
+if(!confirm("Ushbu depozitni rad etasizmi?"))return;
+}
+if(action==="approved"&&!confirm("Depozitni tasdiqlaysizmi? Balansga pul qo‘shiladi."))return;
+
+button.disabled=true;
+try{
+const {data,error}=await db.rpc("review_deposit",{
+p_deposit_id:id,
+p_action:action,
+p_note:note,
+p_uzs_per_try:rate
+});
+if(error)throw error;
+message(action==="approved"?"Depozit tasdiqlandi, balans yangilandi.":"Depozit rad etildi.");
+await loadAdminDeposits();
+}catch(e){
+message("Amal bajarilmadi: "+e.message);
+button.disabled=false;
+}
+}
+
+function randomInfo(i){
+if(!currentUser){message("Avval tizimga kiring.");openModal("login");return;}
+message("Random Box hozir demo rejimida. Haqiqiy xarid tizimi ulanmagan.");
 }
 
 function copyCard(){
@@ -368,37 +453,22 @@ navigator.clipboard.writeText("5614682710513310")
 .catch(()=>message("Karta raqami: 5614 6827 1051 3310"));
 }
 
-function randomInfo(i){
-if(!currentUser){
-message("Random uchun avval tizimga kiring.");
-openModal("login");
-return;
-}
-message("Random savdosi hali serverga ulanmagan. Hozircha xarid amalga oshmaydi.");
-}
-
 db.auth.onAuthStateChange((event,session)=>{
 currentUser=session?.user||null;
-document.getElementById("authButton").style.display=currentUser?"none":"inline-block";
-document.getElementById("logoutButton").style.display=currentUser?"inline-block":"none";
-
-if(currentUser){
-loadProfile();
-}else{
+if(!currentUser){
+isAdmin=false;
+updateHeader();
 document.getElementById("balance").textContent="₺0.00";
 document.getElementById("profileBalance").textContent="₺0.00";
 document.getElementById("profileEmail").textContent="Kirish amalga oshirilmagan";
+}else{
+setTimeout(()=>refreshUser(),0);
 }
 });
 
 async function start(){
-const {data}=await db.auth.getSession();
-currentUser=data.session?.user||null;
-document.getElementById("authButton").style.display=currentUser?"none":"inline-block";
-document.getElementById("logoutButton").style.display=currentUser?"inline-block":"none";
-if(currentUser) await loadProfile();
+await refreshUser();
 }
-
 drawBoxes();
 start();
 </script>
