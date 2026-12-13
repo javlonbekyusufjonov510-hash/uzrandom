@@ -265,6 +265,7 @@ nav button{font-size:10px;padding:10px 8px}
 <button onclick="show('home')">BOSH SAHIFA</button>
 <button onclick="show('boxes')">RANDOM BOX</button>
 <button onclick="show('profile')">KABINET</button>
+<button onclick="show('dailyBonus')">🎁 DAILY BONUS</button>
 <button onclick="openDeposit()">+ DEPOZIT</button>
 <button id="adminNav" onclick="show('adminSection')" style="display:none">ADMIN PANEL</button>
 </nav>
@@ -297,6 +298,22 @@ nav button{font-size:10px;padding:10px 8px}
 <div class="feature"><b>✦ ACCOUNT COLLECTION</b><p class="small">Turli toifadagi akkauntlar uchun qutilar.</p></div>
 <div class="feature"><b>✦ SECURE PROFILE</b><p class="small">Shaxsiy kabinet va depozitlar tarixi.</p></div>
 </div>
+</section>
+
+<section id="dailyBonus" style="display:none">
+  <div class="hero">
+    <div class="eyebrow">UZRANDOM DAILY REWARD</div>
+    <h1>🎁 +2.5 TRY</h1>
+    <h2>HAR KUNI BEPUL BONUS</h2>
+    <div class="hero-line"></div>
+    <p>HAR KUNI KIRING VA BONUSINGIZNI OLING</p>
+    <button id="dailyBonusButton" onclick="claimDailyBonus()">🎁 BONUSNI OLISH</button>
+    <p id="dailyBonusStatus" class="small" style="margin-top:18px">Bugungi bonusingiz sizni kutmoqda!</p>
+  </div>
+  <div class="feature" style="max-width:650px;margin:25px auto;text-align:center">
+    <b>✦ DAILY BONUS QOIDALARI</b>
+    <p class="small">Har bir foydalanuvchi O‘zbekiston vaqti bilan kuniga bir marta 2.5 TRY bonus olishi mumkin. Bonus hisobingizga avtomatik qo‘shiladi.</p>
+  </div>
 </section>
 
 <section id="boxes" style="display:none">
@@ -483,7 +500,7 @@ s.appendChild(o);
 }
 
 function show(id){
-["home","boxes","profile","adminSection"].forEach(x=>{
+["home","boxes","profile","dailyBonus","adminSection"].forEach(x=>{
 document.getElementById(x).style.display="none";
 });
 if(id==="adminSection"&&!isAdmin){
@@ -1053,6 +1070,43 @@ document.getElementById("profileEmail").textContent="Kirish amalga oshirilmagan"
 setTimeout(()=>refreshUser(),0);
 }
 });
+
+async function claimDailyBonus(){
+  if(!currentUser){
+    message("Bonus olish uchun avval tizimga kiring.");
+    openModal("login");
+    return;
+  }
+
+  const btn=document.getElementById("dailyBonusButton");
+  const status=document.getElementById("dailyBonusStatus");
+  if(btn.disabled)return;
+
+  btn.disabled=true;
+  btn.textContent="BONUS TEKSHIRILMOQDA...";
+  status.textContent="Bonus tekshirilmoqda...";
+
+  try{
+    const {data,error}=await db.rpc("claim_daily_bonus");
+    if(error)throw error;
+
+    if(data && data.success===true){
+      status.textContent="🎉 "+(data.message||"2.5 TRY bonus hisobingizga qo‘shildi!");
+      btn.textContent="✓ BUGUNGI BONUS OLINDI";
+      message("Tabriklaymiz! +2.5 TRY balansingizga qo‘shildi!");
+      await loadProfile();
+    }else{
+      status.textContent="Bugungi bonusni oldingiz. Ertaga yana keling!";
+      btn.textContent="✓ BUGUN OLINGAN";
+      message(data?.message||"Bugungi bonus allaqachon olingan.");
+    }
+  }catch(e){
+    status.textContent="Xatolik yuz berdi. Qayta urinib ko‘ring.";
+    btn.textContent="🎁 BONUSNI OLISH";
+    btn.disabled=false;
+    message("Bonus olishda xato: "+(e.message||"Noma'lum xatolik"));
+  }
+}
 
 async function start(){
 await refreshUser();
